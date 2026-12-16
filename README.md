@@ -43,3 +43,53 @@ Arithmetic-Calculator/
 ├── testcases.md
 └── requirements.txt
 ```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.9 or later
+- pip (Python package installer)
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ShaneAdams835/Arithmetic-Calculator.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Arithmetic-Calculator
+   ```
+
+3. Install the project dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   ## Usage
+
+### 1. Command-Line Calculator
+
+Run the following command from the project directory:
+
+```bash
+python cli_calculator.py
+```
+
+Follow the terminal prompts to enter numbers and select an arithmetic operation.
+
+### 2. GUI Calculator
+
+The graphical interface is implemented using `ipywidgets` and is designed to run in Google Colab.
+
+To use it:
+
+1. Open `calculator_gui.ipynb` in Google Colab.
+2. Ensure the `calculator.py` module is available in the notebook's working directory.
+3. Run the notebook cells.
+4. Enter the numbers, select an operation, and click **Calculate** to view the result.
