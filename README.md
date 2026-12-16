@@ -125,3 +125,8 @@ pytest -v
 ```
 
 For detailed test scenarios and expected results, refer to [testcases.md](testcases.md).
+
+## Documentation
+
+- [Test Cases](testcases.md) – Detailed test scenarios, test inputs, expected results, and testing techniques.
+- [Dependencies](requirements.txt) – List of Python packages required to run the project.
