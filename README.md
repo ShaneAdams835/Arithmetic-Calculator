@@ -71,7 +71,7 @@ Arithmetic-Calculator/
    pip install -r requirements.txt
    ```
 
-   ## Usage
+## Usage
 
 ### 1. Command-Line Calculator
 
@@ -93,3 +93,40 @@ To use it:
 2. Ensure the `calculator.py` module is available in the notebook's working directory.
 3. Run the notebook cells.
 4. Enter the numbers, select an operation, and click **Calculate** to view the result.
+
+## Testing
+
+The project includes an automated unit test suite developed using **pytest** to validate the calculator's core arithmetic functions.
+
+### Testing Approach
+
+Black Box Testing techniques were used to design test cases:
+
+- **Equivalence Partitioning (EP):** Dividing input data into valid and invalid equivalence classes and selecting representative test values.
+- **Boundary Value Analysis (BVA):** Testing boundary conditions and edge cases, including zero values and exponent-related scenarios.
+
+### Test Coverage
+
+The test suite covers:
+
+- Positive and negative numbers.
+- Integer and decimal inputs.
+- Zero-related scenarios.
+- Division-by-zero handling.
+- Positive and negative exponents.
+- Exception handling.
+
+### Running Tests
+
+Execute the following command from the project root directory:
+
+```bash
+pytest -v
+```
+
+For detailed test scenarios and expected results, refer to [testcases.md](testcases.md).
+
+## Documentation
+
+- [Test Cases](testcases.md) – Detailed test scenarios, test inputs, expected results, and testing techniques.
+- [Dependencies](requirements.txt) – List of Python packages required to run the project.
