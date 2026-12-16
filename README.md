@@ -16,3 +16,30 @@ The project demonstrates modular Python programming, GUI development, and softwa
 - **Command-Line Interface:** Performs calculations through terminal input.
 - **Graphical User Interface:** Provides an interactive interface for performing calculations.
 - **Automated Testing:** Validates calculation functions using pytest.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| pytest | Automated unit testing |
+| ipywidgets | Interactive GUI development |
+| Google Colab | GUI development and execution environment |
+| Git & GitHub | Version control and project hosting |
+
+## Project Structure
+
+```text
+Arithmetic-Calculator/
+│
+├── calculator.py
+├── cli_calculator.py
+├── calculator_gui.ipynb
+│
+├── tests/
+│   └── test_calculator.py
+│
+├── README.md
+├── testcases.md
+└── requirements.txt
+```
