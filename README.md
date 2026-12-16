@@ -71,7 +71,7 @@ Arithmetic-Calculator/
    pip install -r requirements.txt
    ```
 
-   ## Usage
+## Usage
 
 ### 1. Command-Line Calculator
 
