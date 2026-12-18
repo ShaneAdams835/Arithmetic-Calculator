@@ -1,70 +1,191 @@
-
 import tkinter as tk
 from tkinter import ttk
 
 import calculator
 
+# ============================================================
+# WINDOW CONFIGURATION
+# ============================================================
 
-# Main window
 root = tk.Tk()
 root.title("Python Calculator")
-root.geometry("450x480")
+root.geometry("520x740")
 root.resizable(False, False)
+root.configure(bg="#F3F5F9")
 
-# Main container
-main_frame = tk.Frame(root, padx=25, pady=20)
+
+# Color palette
+COLORS = {
+    "background": "#F3F5F9",
+    "card": "#FFFFFF",
+    "primary": "#263A59",
+    "text": "#273449",
+    "secondary": "#7B8798",
+    "border": "#E2E8F0",
+    "green": "#2E9D61",
+    "green_hover": "#24834F",
+    "yellow": "#F4C542",
+    "yellow_hover": "#E5B52E",
+    "result": "#F1F5F9",
+    "success_bg": "#E8F5EC",
+    "success_text": "#247A45",
+    "error_bg": "#FDECEC",
+    "error_text": "#C0392B"
+}
+
+
+# ============================================================
+# MAIN CONTAINER
+# ============================================================
+
+main_frame = tk.Frame(
+    root,
+    bg=COLORS["background"],
+    padx=35,
+    pady=25
+)
+
 main_frame.pack(fill="both", expand=True)
 
 
-# Heading
-title = tk.Label(
+# ============================================================
+# HEADER
+# ============================================================
+
+header = tk.Frame(
     main_frame,
-    text="Python Calculator",
-    font=("Arial", 20, "bold")
+    bg=COLORS["background"]
 )
-title.pack(pady=(10, 5))
+
+header.pack(fill="x", pady=(5, 25))
+
+title = tk.Label(
+    header,
+    text="Python Calculator",
+    font=("Arial", 25, "bold"),
+    bg=COLORS["background"],
+    fg=COLORS["primary"]
+)
+
+title.pack()
 
 subtitle = tk.Label(
-    main_frame,
+    header,
     text="Simple. Fast. Reliable.",
-    font=("Arial", 10),
-    fg="gray"
+    font=("Arial", 11),
+    bg=COLORS["background"],
+    fg=COLORS["secondary"]
 )
-subtitle.pack(pady=(0, 25))
+
+subtitle.pack(pady=(7, 0))
 
 
-# Input fields
-tk.Label(
+# ============================================================
+# CALCULATOR CARD
+# ============================================================
+
+card = tk.Frame(
     main_frame,
-    text="Number 1:",
-    font=("Arial", 11)
-).pack(anchor="w")
+    bg=COLORS["card"],
+    padx=30,
+    pady=30,
+    highlightthickness=1,
+    highlightbackground=COLORS["border"]
+)
 
-number1 = tk.Entry(main_frame, font=("Arial", 12))
-number1.pack(fill="x", pady=(5, 15))
+card.pack(fill="both", expand=True)
+
+
+# ============================================================
+# INPUT FIELDS
+# ============================================================
+
+def create_label(parent, text):
+
+    return tk.Label(
+        parent,
+        text=text,
+        font=("Arial", 11, "bold"),
+        bg=COLORS["card"],
+        fg=COLORS["text"],
+        anchor="w"
+    )
+
+
+create_label(card, "First Number").pack(
+    fill="x",
+    pady=(0, 8)
+)
+
+number1 = tk.Entry(
+    card,
+    font=("Arial", 14),
+    bg="#F8FAFC",
+    fg=COLORS["text"],
+    relief="flat",
+    highlightthickness=1,
+    highlightbackground=COLORS["border"],
+    highlightcolor=COLORS["green"]
+)
+
+number1.pack(
+    fill="x",
+    ipady=12,
+    pady=(0, 22)
+)
+
 number1.insert(0, "0")
 
 
-tk.Label(
-    main_frame,
-    text="Number 2:",
-    font=("Arial", 11)
-).pack(anchor="w")
+create_label(card, "Second Number").pack(
+    fill="x",
+    pady=(0, 8)
+)
 
-number2 = tk.Entry(main_frame, font=("Arial", 12))
-number2.pack(fill="x", pady=(5, 15))
+number2 = tk.Entry(
+    card,
+    font=("Arial", 14),
+    bg="#F8FAFC",
+    fg=COLORS["text"],
+    relief="flat",
+    highlightthickness=1,
+    highlightbackground=COLORS["border"],
+    highlightcolor=COLORS["green"]
+)
+
+number2.pack(
+    fill="x",
+    ipady=12,
+    pady=(0, 22)
+)
+
 number2.insert(0, "0")
 
 
-# Operation dropdown
-tk.Label(
-    main_frame,
-    text="Operation:",
-    font=("Arial", 11)
-).pack(anchor="w")
+# ============================================================
+# OPERATION DROPDOWN
+# ============================================================
+
+create_label(card, "Select Operation").pack(
+    fill="x",
+    pady=(0, 8)
+)
+
+style = ttk.Style()
+style.theme_use("clam")
+
+style.configure(
+    "Custom.TCombobox",
+    padding=11,
+    font=("Arial", 12),
+    fieldbackground="#F8FAFC",
+    background="#F8FAFC",
+    foreground=COLORS["text"],
+    bordercolor=COLORS["border"]
+)
 
 operation = ttk.Combobox(
-    main_frame,
+    card,
     values=[
         "Addition (+)",
         "Subtraction (-)",
@@ -73,42 +194,74 @@ operation = ttk.Combobox(
         "Power (^)"
     ],
     state="readonly",
-    font=("Arial", 11)
+    style="Custom.TCombobox",
+    font=("Arial", 12)
 )
 
 operation.current(0)
-operation.pack(fill="x", pady=(5, 20))
 
-
-# Result display
-result_frame = tk.Frame(
-    main_frame,
-    bg="#f0f4f8",
-    padx=15,
-    pady=15
+operation.pack(
+    fill="x",
+    pady=(0, 25)
 )
-result_frame.pack(fill="x", pady=(20, 15))
+
+
+# ============================================================
+# RESULT DISPLAY
+# ============================================================
+
+result_frame = tk.Frame(
+    card,
+    bg=COLORS["result"],
+    padx=20,
+    pady=22
+)
 
 result_heading = tk.Label(
     result_frame,
     text="RESULT",
     font=("Arial", 10, "bold"),
-    bg="#f0f4f8",
-    fg="#555555"
+    bg=COLORS["result"],
+    fg=COLORS["secondary"]
 )
+
 result_heading.pack()
 
 result_label = tk.Label(
     result_frame,
     text="---",
-    font=("Arial", 18, "bold"),
-    bg="#f0f4f8",
-    fg="#333333"
+    font=("Arial", 25, "bold"),
+    bg=COLORS["result"],
+    fg=COLORS["text"]
 )
-result_label.pack(pady=5)
+
+result_label.pack(pady=(10, 0))
 
 
-# Calculate function
+# ============================================================
+# ERROR DISPLAY
+# ============================================================
+
+def show_error(message):
+
+    result_frame.config(bg=COLORS["error_bg"])
+
+    result_heading.config(
+        bg=COLORS["error_bg"],
+        fg=COLORS["error_text"]
+    )
+
+    result_label.config(
+        bg=COLORS["error_bg"],
+        fg=COLORS["error_text"],
+        text=message
+    )
+
+
+# ============================================================
+# CALCULATE FUNCTION
+# ============================================================
+
 def calculate():
 
     try:
@@ -133,19 +286,22 @@ def calculate():
             answer = calculator.power(num1, num2)
 
         if answer == "MATH ERROR!":
-            background = "#ffebee"
-            heading_color = "#c62828"
-            text_color = "#b71c1c"
+            background = COLORS["error_bg"]
+            heading_color = COLORS["error_text"]
+            text_color = COLORS["error_text"]
+
         else:
-            background = "#e8f5e9"
-            heading_color = "#388e3c"
-            text_color = "#1b5e20"
+            background = COLORS["success_bg"]
+            heading_color = COLORS["success_text"]
+            text_color = COLORS["success_text"]
 
         result_frame.config(bg=background)
+
         result_heading.config(
             bg=background,
             fg=heading_color
         )
+
         result_label.config(
             bg=background,
             fg=text_color,
@@ -153,16 +309,16 @@ def calculate():
         )
 
     except ValueError:
-        result_frame.config(bg="#ffebee")
-        result_heading.config(bg="#ffebee", fg="#c62828")
-        result_label.config(
-            bg="#ffebee",
-            fg="#b71c1c",
-            text="Invalid input"
-        )
+        show_error("Invalid input")
+
+    except ZeroDivisionError:
+        show_error("Undefined")
 
 
-# Reset function
+# ============================================================
+# RESET FUNCTION
+# ============================================================
+
 def reset():
 
     number1.delete(0, tk.END)
@@ -173,45 +329,125 @@ def reset():
 
     operation.current(0)
 
-    result_frame.config(bg="#f0f4f8")
-    result_heading.config(bg="#f0f4f8", fg="#555555")
+    result_frame.config(bg=COLORS["result"])
+
+    result_heading.config(
+        bg=COLORS["result"],
+        fg=COLORS["secondary"]
+    )
+
     result_label.config(
-        bg="#f0f4f8",
-        fg="#333333",
+        bg=COLORS["result"],
+        fg=COLORS["text"],
         text="---"
     )
 
 
-# Buttons
-button_frame = tk.Frame(main_frame)
-button_frame.pack(fill="x", pady=10)
+# ============================================================
+# CUSTOM BUTTON CREATION
+# ============================================================
 
-calculate_button = tk.Button(
-    button_frame,
-    text="Calculate",
-    command=calculate,
-    bg="#388e3c",
-    fg="white",
-    font=("Arial", 11, "bold"),
-    relief="flat",
-    height=2,
-    cursor="hand2"
+def create_custom_button(
+    parent,
+    text,
+    command,
+    color,
+    hover_color,
+    text_color
+):
+
+    button = tk.Label(
+        parent,
+        text=text,
+        bg=color,
+        fg=text_color,
+        font=("Arial", 12, "bold"),
+        cursor="hand2",
+        padx=15,
+        pady=14,
+        relief="flat"
+    )
+
+    button.bind(
+        "<Button-1>",
+        lambda event: command()
+    )
+
+    button.bind(
+        "<Enter>",
+        lambda event: button.config(bg=hover_color)
+    )
+
+    button.bind(
+        "<Leave>",
+        lambda event: button.config(bg=color)
+    )
+
+    return button
+
+
+# ============================================================
+# BUTTONS
+# ============================================================
+
+button_frame = tk.Frame(
+    card,
+    bg=COLORS["card"]
 )
-calculate_button.pack(side="left", fill="x", expand=True, padx=(0, 5))
 
-reset_button = tk.Button(
-    button_frame,
-    text="Reset",
-    command=reset,
-    bg="#f9a825",
-    fg="white",
-    font=("Arial", 11, "bold"),
-    relief="flat",
-    height=2,
-    cursor="hand2"
+button_frame.pack(
+    fill="x",
+    pady=(5, 15)
 )
-reset_button.pack(side="right", fill="x", expand=True, padx=(5, 0))
 
 
-# Run application
+# Calculate button
+calculate_button = create_custom_button(
+    button_frame,
+    "Calculate",
+    calculate,
+    COLORS["green"],
+    COLORS["green_hover"],
+    "white"
+)
+
+calculate_button.pack(
+    side="left",
+    fill="x",
+    expand=True,
+    padx=(0, 8)
+)
+
+
+# Reset button
+reset_button = create_custom_button(
+    button_frame,
+    "Reset",
+    reset,
+    COLORS["yellow"],
+    COLORS["yellow_hover"],
+    COLORS["primary"]
+)
+
+reset_button.pack(
+    side="right",
+    fill="x",
+    expand=True,
+    padx=(8, 0)
+)
+
+
+# ============================================================
+# DISPLAY RESULT PANEL
+# ============================================================
+
+result_frame.pack(
+    fill="x",
+    pady=(10, 5)
+)
+
+# ============================================================
+# RUN APPLICATION
+# ============================================================
+
 root.mainloop()
