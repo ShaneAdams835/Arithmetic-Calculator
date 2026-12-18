@@ -84,7 +84,7 @@ The calculator provides two interfaces: a command-line interface (CLI) and a gra
 Run the following command from the project directory:
 
 ```bash
-python cli_calculator.py
+python3 cli_calculator.py
 ```
 
 Follow the terminal prompts to enter numbers and select an arithmetic operation.
@@ -128,7 +128,7 @@ The test suite covers:
 Execute the following command from the project root directory:
 
 ```bash
-pytest -v
+python3 -m pytest -v
 ```
 
 For detailed test scenarios and expected results, refer to [testcases.md](test-documentation/testcases.md).
