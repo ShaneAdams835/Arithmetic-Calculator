@@ -23,24 +23,27 @@ The project demonstrates modular Python programming, GUI development, and softwa
 |---|---|
 | Python | Core programming language |
 | pytest | Automated unit testing |
-| ipywidgets | Interactive GUI development |
-| Google Colab | GUI development and execution environment |
+| Tkinter | Desktop GUI development |
+| VS Code | GUI development and execution environment |
 | Git & GitHub | Version control and project hosting |
 
 ## Project Structure
 
 ```text
+
 Arithmetic-Calculator/
 │
 ├── calculator.py
 ├── cli_calculator.py
-├── calculator_gui.ipynb
+├── calculator_gui.py
 │
 ├── tests/
 │   └── test_calculator.py
 │
+├── test-documentation/
+│   └── testcases.md
+│
 ├── README.md
-├── testcases.md
 └── requirements.txt
 ```
 
@@ -50,6 +53,7 @@ Arithmetic-Calculator/
 
 - Python 3.9 or later
 - pip (Python package installer)
+
 
 ### Installation
 
@@ -73,6 +77,8 @@ Arithmetic-Calculator/
 
 ## Usage
 
+The calculator provides two interfaces: a command-line interface (CLI) and a graphical user interface (GUI).
+
 ### 1. Command-Line Calculator
 
 Run the following command from the project directory:
@@ -85,14 +91,15 @@ Follow the terminal prompts to enter numbers and select an arithmetic operation.
 
 ### 2. GUI Calculator
 
-The graphical interface is implemented using `ipywidgets` and is designed to run in Google Colab.
+The graphical interface is developed using Python's built-in `Tkinter` library.
 
-To use it:
+To launch the GUI:
 
-1. Open `calculator_gui.ipynb` in Google Colab.
-2. Ensure the `calculator.py` module is available in the notebook's working directory.
-3. Run the notebook cells.
-4. Enter the numbers, select an operation, and click **Calculate** to view the result.
+```bash
+python3 calculator_gui.py
+```
+
+The calculator window will open. Enter the numbers, select an arithmetic operation, and click **Calculate** to view the result. Use **Reset** to clear the inputs and start again.
 
 ## Testing
 
