@@ -1,1 +1,0 @@
-GUI Calculator images are in this folder
